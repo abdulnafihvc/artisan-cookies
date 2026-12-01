@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#FBF5EC">
 <title>Pandur — Cookies worth the shelf space.</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,10 +20,11 @@
   --font-display:'Bricolage Grotesque',ui-sans-serif,system-ui,sans-serif;
   --font-body:'Manrope',ui-sans-serif,system-ui,sans-serif;
 }
-html{overflow-x:clip;background:var(--cream)}
+html{overflow-x:clip;background:var(--cream);touch-action:pan-y}
 body{
   font-family:var(--font-body);background:var(--cream);color:var(--ink);
   overflow-x:clip;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;
+  -webkit-tap-highlight-color:transparent;overscroll-behavior-y:none;
 }
 a{text-decoration:none;color:inherit}
 button{border:none;cursor:pointer;font-family:inherit;background:none}
@@ -188,13 +189,12 @@ img{display:block;max-width:100%}
   position:absolute;inset:0;width:100%;height:100%;
   filter:saturate(1.04) contrast(1.01);will-change:opacity;
 }
-.hero-lid-img{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-  transform-origin:52% 48%;will-change:transform,opacity,filter;
+#heroUnboxCanvas{
+  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;
 }
 #heroSteamCanvas{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;
-  mix-blend-mode:screen;
+  mix-blend-mode:normal;
 }
 .hero-gradient{
   position:absolute;inset:0;z-index:2;pointer-events:none;
@@ -958,8 +958,8 @@ img{display:block;max-width:100%}
 
 /* ===== MOBILE PHONE RESPONSIVE POLISH (<= 900px / <= 768px) ===== */
 @media(max-width:900px){
-  .showcase{height:340vh}
-  .showcase-topbar{padding:72px 18px 10px}
+  .showcase{height:300vh}
+  .showcase-topbar{padding:70px 18px 10px}
   .showcase-topbar-link{padding:7px 14px;font-size:.62rem}
   .product-panel{padding:0 18px}
   .product-stage-3d{
@@ -977,37 +977,50 @@ img{display:block;max-width:100%}
   .product-counter{margin-top:8px}
   .prop-orbit{max-width:56px!important}
   .prop-orbit.prop-back{display:none}
-  .showcase-progress{right:50%;transform:translateX(50%);bottom:20px}
+  .showcase-progress{right:50%;transform:translateX(50%);bottom:max(20px,env(safe-area-inset-bottom))}
 }
 
 @media(max-width:768px){
-  .header{height:64px;padding:0 18px}
+  .header{height:64px;padding:0 max(16px,env(safe-area-inset-left)) 0 max(16px,env(safe-area-inset-right))}
   .logo{font-size:1.1rem}
   .logo-mark{width:30px;height:30px;font-size:.84rem}
+  .mobile-menu{overscroll-behavior:contain;padding-bottom:env(safe-area-inset-bottom)}
 
-  /* Mobile Hero */
-  .hero{height:240vh}
-  .hero-sticky{height:100svh;min-height:560px;padding:80px 18px 22px}
+  /* Mobile Hero — 100% edge-to-edge full-screen portrait scene (box + steaming teacup) */
+  .hero{height:215vh}
+  .hero-sticky{
+    height:100svh;min-height:540px;
+    padding:max(76px,env(safe-area-inset-top) + 62px) 16px max(18px,env(safe-area-inset-bottom) + 12px);
+    background:var(--cream);
+  }
+  .hero-bg-stage{inset:0}
+  .hero-media-frame{
+    -webkit-mask-image:none;
+    mask-image:none;
+  }
   .hero-gradient{
     background:linear-gradient(
       to bottom,
-      var(--cream) 0%,
-      rgba(251,245,236,.9) 24%,
-      rgba(251,245,236,.6) 44%,
-      rgba(251,245,236,.18) 58%,
-      transparent 72%
+      rgba(251,245,236,.52) 0%,
+      rgba(251,245,236,.26) 24%,
+      rgba(251,245,236,.06) 40%,
+      transparent 52%
     );
   }
-  .hero-headline-wrapper{height:110px}
-  .hero-headline h1,.hero-headline p.hero-title{font-size:clamp(1.95rem,8.4vw,2.6rem)}
-  .hero-eyebrow{font-size:.66rem;letter-spacing:.2em;margin-top:10px}
-  .hero-buttons{margin-top:18px;gap:10px}
-  .sweep-btn{padding:13px 22px;font-size:.66rem;letter-spacing:.13em}
-  .hero-scroll{padding:9px 16px;font-size:.6rem;letter-spacing:.16em}
-  .hero-unbox-cookie{width:48px}
-  #heroPopCookie0{left:22%!important;bottom:24%!important}
-  #heroPopCookie1{left:36%!important;bottom:27%!important}
-  #heroPopCookie2{left:50%!important;bottom:24%!important}
+  .hero-headline-wrapper{height:98px}
+  .hero-headline h1,.hero-headline p.hero-title{font-size:clamp(1.88rem,8vw,2.55rem)}
+  .hero-eyebrow{font-size:.64rem;letter-spacing:.18em;margin-top:8px}
+  .hero-buttons{margin-top:14px;gap:10px}
+  .sweep-btn{padding:12px 20px;font-size:.64rem;letter-spacing:.13em;min-height:42px}
+  .hero-scroll{
+    padding:9px 18px;font-size:.58rem;letter-spacing:.15em;gap:5px;
+    background:rgba(251,245,236,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+    border-radius:999px;box-shadow:0 4px 16px rgba(58,35,24,.10);
+  }
+  .hero-unbox-cookie{width:40px}
+  #heroPopCookie0{left:10%!important;bottom:42%!important}
+  #heroPopCookie1{left:22%!important;bottom:45%!important}
+  #heroPopCookie2{left:34%!important;bottom:43%!important}
 
   /* Mobile Stats */
   .stats{padding:52px 18px}
@@ -1017,7 +1030,7 @@ img{display:block;max-width:100%}
   .stat-label{font-size:.62rem;letter-spacing:.16em;margin-top:8px}
 
   /* Mobile Cookie Journey */
-  .journey{height:320vh}
+  .journey{height:280vh}
   .journey-beats{padding-top:74px;min-height:130px}
   .journey-beat h3{font-size:clamp(1.45rem,6.4vw,2rem)}
   .journey-beat p{font-size:.84rem}
@@ -1030,7 +1043,7 @@ img{display:block;max-width:100%}
   .journey-finale-copy p{font-size:.86rem}
 
   /* Mobile Consistency & Dial */
-  .consistency{height:500vh}
+  .consistency{height:420vh}
   .c-center-cookie{width:102px;height:102px}
   .c-clone{width:50px;height:50px}
   .c-card-glass.c-card-top{top:74px}
@@ -1040,12 +1053,12 @@ img{display:block;max-width:100%}
   .pipeline-step span{font-size:.56rem;letter-spacing:.12em}
   .dial-wrap{width:min(64vw,245px);height:min(64vw,245px);margin-bottom:125px}
   .dial-label{font-size:.54rem;padding:4px 8px;letter-spacing:.12em}
-  .c-card-glass{bottom:20px;padding:16px 20px;border-radius:22px;margin:0 16px}
+  .c-card-glass{bottom:max(20px,env(safe-area-inset-bottom));padding:16px 20px;border-radius:22px;margin:0 16px}
   .c-card-glass h2{font-size:clamp(1.3rem,5.5vw,1.8rem)}
   .c-card-glass p{font-size:.68rem;letter-spacing:.08em}
 
   /* Mobile Markets Route Journey */
-  .markets-journey{height:480vh}
+  .markets-journey{height:410vh}
   .markets-top-hint{top:72px;font-size:.56rem;letter-spacing:.18em}
   .markets-glass-panel{padding:1.5rem 1.2rem;border-radius:1.35rem}
   .markets-glass-panel h2{font-size:clamp(1.65rem,7vw,2.3rem)}
@@ -1065,7 +1078,7 @@ img{display:block;max-width:100%}
   .rn-dot-el::after{width:6px;height:6px}
   .rn-ring-el{width:34px;height:34px}
   .route-travel-cookie{width:54px;height:54px}
-  .markets-hud{padding:0 14px 16px}
+  .markets-hud{padding:0 14px max(16px,env(safe-area-inset-bottom))}
   .markets-hud-eyebrow{display:none}
   .markets-hud-pill{padding:6px 12px;gap:10px}
   .markets-pill-name-wrap{min-width:104px}
@@ -1082,9 +1095,19 @@ img{display:block;max-width:100%}
   .vision-desc{font-size:.94rem}
   .partner-section{padding:4.5rem 1.25rem}
   .contact-form-wrap{padding:1.5rem 1.15rem;border-radius:1.65rem}
-  .site-footer{padding:4rem 1.25rem 2rem}
+  .form-input,.form-textarea{font-size:16px}
+  .site-footer{padding:4rem 1.25rem max(2rem,env(safe-area-inset-bottom))}
   .footer-inner{gap:2rem}
   .footer-bottom{margin-top:2.5rem;padding-top:1.5rem}
+}
+
+/* Short phone viewports (e.g. iPhone SE 375x667) */
+@media(max-width:768px) and (max-height:700px){
+  .hero-sticky{padding-top:64px;padding-bottom:10px}
+  .hero-headline-wrapper{height:84px}
+  .hero-headline h1,.hero-headline p.hero-title{font-size:1.72rem}
+  .hero-buttons{margin-top:10px}
+  .sweep-btn{padding:10px 16px;font-size:.6rem;min-height:38px}
 }
 
 /* ===== LAPTOP & COMPACT DESKTOP POLISH (<= 1200px / SHORT HEIGHT) ===== */
@@ -1174,13 +1197,11 @@ img{display:block;max-width:100%}
   <div class="hero-sticky">
     <div class="hero-bg-stage" id="heroBgStage">
       <div class="hero-media-frame" id="heroMediaFrame">
-        <!-- Clean 3-flavour open box revealed underneath as the lid lifts off -->
-        <img src="assets/hero-unbox-3.jpg" alt="Open luxury assortment beside steaming tea" class="hero-bg-img" id="heroUnbox3" style="opacity:1">
-        <!-- Closed scene dissolves just as lid begins physical 3D lift -->
-        <img src="assets/hero-scene.jpg" alt="Closed artisan gift box beside tea and golden cookies" class="hero-bg-img" id="heroClosed" style="opacity:1">
-        <!-- Physical 3D Lid cutout lifting off the tray frame-by-frame -->
-        <img src="assets/hero-lid.png" alt="" class="hero-lid-img" id="heroLid" style="opacity:1">
-        <!-- Coordinate-locked live fluid coffee/tea steam rising from the cup -->
+        <!-- Base closed frame for instant first paint -->
+        <img src="assets/hero-frame-0.jpg" alt="Artisan Pandur gift box beside steaming tea and golden cookies" class="hero-bg-img" id="heroBaseImg">
+        <!-- Frame-by-frame scroll-scrubbed hinged unboxing sequence (7 photographic frames) -->
+        <canvas id="heroUnboxCanvas" width="1376" height="768" class="hero-bg-img" aria-hidden="true"></canvas>
+        <!-- Coordinate-locked live fluid tea steam rising continuously from the cup -->
         <canvas id="heroSteamCanvas" width="1376" height="768" aria-hidden="true"></canvas>
       </div>
     </div>
@@ -2241,6 +2262,7 @@ beside the tea.</p>
   const cursorEl = document.getElementById('customCursor');
 
   window.addEventListener('mousemove', (e) => {
+    if (isCoarsePointer) return;
     rawClientX = e.clientX;
     rawClientY = e.clientY;
     targetMX = (e.clientX / window.innerWidth) - 0.5;
@@ -2254,31 +2276,124 @@ beside the tea.</p>
 
   /* ===== LOCKED 1376x768 HERO STAGE + FLUID COFFEE STEAM + GOLDEN MOTES ===== */
   const heroMediaFrame = document.getElementById('heroMediaFrame');
+  const heroBaseImg = document.getElementById('heroBaseImg');
+  const heroUnboxCanvas = document.getElementById('heroUnboxCanvas');
+  const unboxCtx = heroUnboxCanvas ? heroUnboxCanvas.getContext('2d') : null;
+  const steamCanvas = document.getElementById('heroSteamCanvas');
+  const steamCtx = steamCanvas ? steamCanvas.getContext('2d') : null;
+  let heroMobileMode = false;
+  let lastUnboxKey = '';
+
+  const HERO_FRAME_COUNT = 36;
+  const UNBOX_CROP = { x: 150, y: 60, w: 680, h: 608 };
+  const MOBILE_UNBOX_CROP = { x: 40, y: 375, w: 325, h: 295 };
+  const heroSheets = [];
+  const heroMobileSheets = [];
+  let mobileSheetsLoaded = false;
+
+  function ensureHeroSheets(isMobile) {
+    if (isMobile && !mobileSheetsLoaded) {
+      mobileSheetsLoaded = true;
+      for (let s = 0; s < 3; s++) {
+        const img = new Image();
+        img.src = `assets/hero-mobile-unbox-${s}.webp`;
+        img.onload = () => { lastUnboxKey = ''; };
+        if (img.decode) img.decode().catch(() => {});
+        heroMobileSheets.push(img);
+      }
+    } else if (!isMobile && heroSheets.length === 0) {
+      for (let s = 0; s < 3; s++) {
+        const img = new Image();
+        img.src = `assets/hero-unbox-${s}.webp`;
+        img.onload = () => { lastUnboxKey = ''; };
+        if (img.decode) img.decode().catch(() => {});
+        heroSheets.push(img);
+      }
+    }
+  }
+
   function layoutHeroMedia() {
     if (!heroMediaFrame || !heroMediaFrame.parentElement) return;
     const sw = heroMediaFrame.parentElement.clientWidth;
     const sh = heroMediaFrame.parentElement.clientHeight;
-    const scale = Math.max(sw / 1376, sh / 768);
-    heroMediaFrame.style.width = `${Math.ceil(1376 * scale)}px`;
-    heroMediaFrame.style.height = `${Math.ceil(768 * scale)}px`;
-    heroMediaFrame.style.left = window.innerWidth <= 768 ? '43%' : '50%';
+    const isPortraitPhone = window.innerWidth <= 768 && sh > sw;
+    heroMobileMode = isPortraitPhone;
+
+    const targetW = isPortraitPhone ? 571 : 1376;
+    const targetH = isPortraitPhone ? 1024 : 768;
+    const targetSrc = isPortraitPhone ? 'assets/hero-mobile-bg.jpg' : 'assets/hero-frame-0.jpg';
+
+    if (heroBaseImg && heroBaseImg.getAttribute('src') !== targetSrc) {
+      heroBaseImg.setAttribute('src', targetSrc);
+    }
+    if (heroUnboxCanvas && (heroUnboxCanvas.width !== targetW || heroUnboxCanvas.height !== targetH)) {
+      heroUnboxCanvas.width = targetW;
+      heroUnboxCanvas.height = targetH;
+      lastUnboxKey = '';
+    }
+    if (steamCanvas && (steamCanvas.width !== targetW || steamCanvas.height !== targetH)) {
+      steamCanvas.width = targetW;
+      steamCanvas.height = targetH;
+    }
+
+    const scale = Math.max(sw / targetW, sh / targetH);
+    const frameW = Math.ceil(targetW * scale);
+    const frameH = Math.ceil(targetH * scale);
+    heroMediaFrame.style.width = `${frameW}px`;
+    heroMediaFrame.style.height = `${frameH}px`;
+    heroMediaFrame.style.top = '50%';
+    heroMediaFrame.style.bottom = 'auto';
+    heroMediaFrame.style.left = '50%';
+    if (isPortraitPhone) {
+      // Shift cleanly inside available overhang so both full box & teacup handle fit on narrow phones
+      const maxShift = Math.max(0, (frameW - sw) / 2);
+      const shiftX = Math.min(maxShift, frameW * 0.06);
+      heroMediaFrame.style.transform = `translate(calc(-50% - ${shiftX.toFixed(1)}px), -50%)`;
+    } else {
+      heroMediaFrame.style.transform = 'translate(-50%, -50%)';
+    }
+    ensureHeroSheets(isPortraitPhone);
   }
   layoutHeroMedia();
   window.addEventListener('resize', layoutHeroMedia);
 
-  const steamCanvas = document.getElementById('heroSteamCanvas');
-  const steamCtx = steamCanvas ? steamCanvas.getContext('2d') : null;
-  const steamPuffs = Array.from({ length: 42 }, (_, i) => ({
-    age: i / 42,
-    speed: 0.14 + Math.random() * 0.10,
-    x0: 1005 + Math.random() * 78,
-    y0: 444 + Math.random() * 14,
-    drift: (Math.random() - 0.45) * 34,
-    freq: 2.2 + Math.random() * 2.4,
+  function drawUnboxSpriteFrame(frameIdx, alpha) {
+    if (!unboxCtx) return false;
+    const sheetIdx = Math.floor(frameIdx / 12);
+    const localIdx = frameIdx % 12;
+    const sheets = heroMobileMode ? heroMobileSheets : heroSheets;
+    const crop = heroMobileMode ? MOBILE_UNBOX_CROP : UNBOX_CROP;
+    const sheet = sheets[sheetIdx];
+    if (!sheet || !sheet.complete || sheet.naturalWidth === 0) return false;
+    const col = localIdx % 4;
+    const row = Math.floor(localIdx / 4);
+    unboxCtx.globalAlpha = alpha;
+    unboxCtx.drawImage(
+      sheet,
+      col * crop.w, row * crop.h, crop.w, crop.h,
+      crop.x, crop.y, crop.w, crop.h
+    );
+    return true;
+  }
+  const steamPuffs = Array.from({ length: 48 }, (_, i) => ({
+    age: i / 48,
+    speed: 0.15 + Math.random() * 0.11,
+    x0: 1014 + Math.random() * 122,
+    y0: 432 + Math.random() * 16,
+    drift: (Math.random() - 0.42) * 38,
+    freq: 2.1 + Math.random() * 2.5,
     phase: Math.random() * Math.PI * 2,
-    rStart: 12 + Math.random() * 10,
-    rEnd: 46 + Math.random() * 30,
-    peakAlpha: 0.11 + Math.random() * 0.11
+    rStart: 13 + Math.random() * 11,
+    rEnd: 52 + Math.random() * 34,
+    peakAlpha: 0.19 + Math.random() * 0.14
+  }));
+  const steamMicroWisps = Array.from({ length: 18 }, (_, i) => ({
+    age: i / 18,
+    speed: 0.28 + Math.random() * 0.16,
+    x0: 1020 + Math.random() * 110,
+    y0: 436 + Math.random() * 12,
+    phase: Math.random() * Math.PI * 2,
+    r: 8 + Math.random() * 10
   }));
 
   const canvas = document.getElementById('hero-3d-canvas');
@@ -2340,8 +2455,6 @@ beside the tea.</p>
   const heroSection = document.getElementById('top');
   const heroBgStage = document.getElementById('heroBgStage');
   const heroFg = document.getElementById('heroForeground');
-  const heroClosed = document.getElementById('heroClosed');
-  const heroLid = document.getElementById('heroLid');
   const heroScrollHint = document.getElementById('heroScrollHint');
   const heroBeats = document.querySelectorAll('.hero-headline');
   const heroPopCookies = [
@@ -2545,36 +2658,42 @@ beside the tea.</p>
       navLinks.forEach((l, idx) => l.classList.toggle('active', idx === activeNavIdx));
     }
 
-    // 4. Hero Frame-by-Frame Physical 3D Lid Unbox + Live Cup Steam + 3 Beats
+    // 4. Hero 60/120FPS 36-Frame Hinged Lid Unbox + Live Cup Steam + 3 Beats
     if (heroSection) {
-      heroP = lerp(heroP, targetProgress(heroSection), 0.14);
+      const isMobileHero = isCoarsePointer || window.innerWidth <= 768;
+      heroP = lerp(heroP, targetProgress(heroSection), isCoarsePointer ? 0.20 : 0.14);
 
-      // Phase A (0.02 -> 0.09): Smoothly hand off closed base to 3-flavour open-tray base while 3D lid holds cover
-      if (heroClosed) {
-        heroClosed.style.opacity = clamp(1 - (heroP - 0.015) / 0.075, 0, 1).toFixed(3);
+      // Scrub 36 smooth hinged frames (0 = closed -> 35 = lid hinged straight back behind the box)
+      if (unboxCtx) {
+        const unboxT = clamp((heroP - 0.003) / 0.52, 0, 1);
+        // Immediate linear-start response with gentle cushioned settle as lid rests behind box
+        const easedUnbox = 1 - Math.pow(1 - unboxT, 1.45);
+        const pos = easedUnbox * (HERO_FRAME_COUNT - 1);
+        const idx0 = Math.min(HERO_FRAME_COUNT - 1, Math.floor(pos));
+        const idx1 = Math.min(HERO_FRAME_COUNT - 1, idx0 + 1);
+        const frac = pos - idx0;
+        const key = `${idx0}:${idx1}:${frac.toFixed(3)}`;
+        if (key !== lastUnboxKey) {
+          if (drawUnboxSpriteFrame(idx0, 1)) {
+            if (idx1 !== idx0 && frac > 0.01) {
+              drawUnboxSpriteFrame(idx1, frac);
+            }
+            unboxCtx.globalAlpha = 1;
+            lastUnboxKey = key;
+          }
+        }
       }
 
-      // Phase B (0.03 -> 0.44): Real photographic lid lifts UP, tilts in 3D, casts shadow & glides back-left!
-      if (heroLid) {
-        const liftT = clamp((heroP - 0.03) / 0.36, 0, 1);
-        const easedLift = 1 - Math.pow(1 - liftT, 2.2);
-        const lidX = -easedLift * 14.5; // glides left toward resting lid spot
-        const lidY = -Math.sin(easedLift * Math.PI * 0.72) * 18 - easedLift * 4; // lifts UP high then lowers
-        const lidRotZ = -Math.sin(easedLift * Math.PI * 0.85) * 9.5;
-        const lidRotX = Math.sin(easedLift * Math.PI) * 10;
-        const lidScale = 1 - easedLift * 0.08;
-        const lidOp = heroP < 0.34 ? 1 : clamp(1 - (heroP - 0.34) / 0.10, 0, 1);
-        const shadowSpread = Math.sin(easedLift * Math.PI) * 34;
-        heroLid.style.opacity = lidOp.toFixed(3);
-        heroLid.style.filter = `drop-shadow(${(-shadowSpread * 0.4).toFixed(1)}px ${(14 + shadowSpread).toFixed(1)}px ${(14 + shadowSpread * 0.8).toFixed(1)}px rgba(42,24,16,${(0.18 + Math.sin(easedLift * Math.PI) * 0.24).toFixed(2)}))`;
-        heroLid.style.transform = `translate3d(${lidX.toFixed(2)}%, ${lidY.toFixed(2)}%, ${(easedLift * 55).toFixed(1)}px) rotateX(${lidRotX.toFixed(2)}deg) rotateZ(${lidRotZ.toFixed(2)}deg) scale(${lidScale.toFixed(3)})`;
-      }
-
-      // Scroll-driven 3D camera push-in + subtle tilt + lerped mouse parallax
+      // Scroll-driven 3D camera push-in + subtle tilt + lerped mouse parallax (skip heavy tilt on phones)
       if (heroBgStage) {
-        const camScale = 1.03 + heroP * 0.09;
-        const camTiltX = -curMY * 3.2 + heroP * 2.2;
-        heroBgStage.style.transform = `translate3d(${(-curMX * 24).toFixed(2)}px, ${(-curMY * 16 - heroP * 18).toFixed(2)}px, 0) rotateY(${(curMX * 3.2).toFixed(2)}deg) rotateX(${camTiltX.toFixed(2)}deg) scale(${camScale.toFixed(3)})`;
+        if (isMobileHero) {
+          const camScale = 1.0 + heroP * 0.05;
+          heroBgStage.style.transform = `translate3d(0, ${(-heroP * 10).toFixed(2)}px, 0) scale(${camScale.toFixed(3)})`;
+        } else {
+          const camScale = 1.03 + heroP * 0.09;
+          const camTiltX = -curMY * 3.2 + heroP * 2.2;
+          heroBgStage.style.transform = `translate3d(${(-curMX * 24).toFixed(2)}px, ${(-curMY * 16 - heroP * 18).toFixed(2)}px, 0) rotateY(${(curMX * 3.2).toFixed(2)}deg) rotateX(${camTiltX.toFixed(2)}deg) scale(${camScale.toFixed(3)})`;
+        }
       }
 
       // 3 Hero Beats matching pandurworld.com timing
@@ -2593,7 +2712,9 @@ beside the tea.</p>
       // Foreground glides up cleanly on final 14%
       if (heroFg) {
         const fgExitY = -clamp((heroP - 0.86) / 0.14, 0, 1) * 90;
-        heroFg.style.transform = `translate3d(${(curMX * 12).toFixed(2)}px, ${(curMY * 8 + fgExitY).toFixed(2)}px, 30px) rotateY(${(curMX * 3.5).toFixed(2)}deg) rotateX(${(-curMY * 3.5).toFixed(2)}deg)`;
+        heroFg.style.transform = isMobileHero
+          ? `translate3d(0, ${fgExitY.toFixed(2)}px, 0)`
+          : `translate3d(${(curMX * 12).toFixed(2)}px, ${(curMY * 8 + fgExitY).toFixed(2)}px, 30px) rotateY(${(curMX * 3.5).toFixed(2)}deg) rotateX(${(-curMY * 3.5).toFixed(2)}deg)`;
       }
 
       // Scroll cue fades out immediately once scrolling begins
@@ -2605,66 +2726,100 @@ beside the tea.</p>
       heroPopCookies.forEach((el, idx) => {
         if (!el) return;
         const rise = smoothBell(heroP, 0.56 + idx * 0.09, 0.34);
-        const floatY = Math.sin(now * 0.002 + idx * 1.9) * 8 - rise * 48;
+        const floatY = Math.sin(now * 0.002 + idx * 1.9) * 8 - rise * (isMobileHero ? 36 : 48);
         const wobbleY = Math.sin(now * 0.0014 + idx) * 14;
         const rotZ = (idx - 1) * 12 + Math.cos(now * 0.0012 + idx) * 8;
         el.style.opacity = clamp(rise * 1.15, 0, 1).toFixed(3);
         el.style.transform = `translate3d(${(curMX * (18 + idx * 6)).toFixed(1)}px, ${floatY.toFixed(1)}px, ${(40 + idx * 20).toFixed(0)}px) scale(${(0.65 + rise * 0.4).toFixed(3)}) rotateY(${wobbleY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg)`;
       });
 
-      // Volumetric Fluid Coffee/Tea Steam rising directly from cup mouth (1042, 448 in 1376x768)
+      // Volumetric Fluid Tea Steam rising directly from cup mouth
       if (steamCanvas && steamCtx && smoothScrollY < heroSection.offsetHeight) {
-        steamCtx.clearRect(0, 0, 1376, 768);
-        const steamBoost = 0.85 + heroP * 0.55;
+        steamCtx.setTransform(1, 0, 0, 1, 0, 0);
+        steamCtx.clearRect(0, 0, steamCanvas.width, steamCanvas.height);
+        if (heroMobileMode) {
+          steamCtx.setTransform(0.62, 0, 0, 0.62, -203, 309);
+        }
+        const steamBoost = (0.95 + heroP * 0.45) * (isMobileHero ? 1.15 : 1);
         const tSec = now * 0.001;
+        const puffStep = isMobileHero ? 2 : 1;
 
-        // 1. Soft curling smoke puffs
-        steamPuffs.forEach(p => {
-          p.age += p.speed * 0.016;
+        // 1. Soft curling volumetric steam puffs
+        for (let i = 0; i < steamPuffs.length; i += puffStep) {
+          const p = steamPuffs[i];
+          p.age += p.speed * 0.016 * puffStep;
           if (p.age >= 1) {
             p.age = 0;
-            p.x0 = 1005 + Math.random() * 78;
-            p.y0 = 442 + Math.random() * 14;
+            p.x0 = 1014 + Math.random() * 122;
+            p.y0 = 432 + Math.random() * 16;
           }
           const a = p.age;
           const fade = Math.sin(a * Math.PI);
-          const alpha = fade * fade * p.peakAlpha * steamBoost;
-          const curl = Math.sin(a * p.freq * Math.PI + tSec * 1.3 + p.phase) * (10 + a * 34);
-          const x = p.x0 + p.drift * a + curl + curMX * 38 * a;
-          const y = p.y0 - a * 265;
+          const alpha = Math.min(0.45, fade * fade * p.peakAlpha * steamBoost);
+          const curl = Math.sin(a * p.freq * Math.PI + tSec * 1.4 + p.phase) * (9 + a * 38)
+            + Math.cos(a * 2.3 * Math.PI - tSec * 0.9 + p.phase) * (4 + a * 12);
+          const x = p.x0 + p.drift * a + curl + curMX * 46 * a;
+          const y = p.y0 - Math.pow(a, 0.92) * 305;
           const r = lerp(p.rStart, p.rEnd, a);
 
           const grad = steamCtx.createRadialGradient(x, y, 0, x, y, r);
-          grad.addColorStop(0, `rgba(255, 252, 246, ${alpha.toFixed(3)})`);
-          grad.addColorStop(0.55, `rgba(255, 248, 238, ${(alpha * 0.42).toFixed(3)})`);
+          grad.addColorStop(0, `rgba(255, 253, 248, ${alpha.toFixed(3)})`);
+          grad.addColorStop(0.5, `rgba(255, 250, 242, ${(alpha * 0.48).toFixed(3)})`);
           grad.addColorStop(1, 'rgba(255, 248, 238, 0)');
           steamCtx.fillStyle = grad;
           steamCtx.beginPath();
-          steamCtx.ellipse(x, y, r * 0.82, r * 1.18, Math.sin(a * 4 + p.phase) * 0.25, 0, Math.PI * 2);
+          steamCtx.ellipse(x, y, r * 0.80, r * 1.24, Math.sin(a * 4 + p.phase) * 0.28, 0, Math.PI * 2);
           steamCtx.fill();
-        });
+        }
 
-        // 2. Delicate rising vapor ribbons for crisp fluid smoke texture
-        for (let rIdx = 0; rIdx < 4; rIdx++) {
+        // 2. Delicate rising vapor ribbons for organic swirling smoke tendrils
+        const ribCount = isMobileHero ? 4 : 6;
+        for (let rIdx = 0; rIdx < ribCount; rIdx++) {
           steamCtx.beginPath();
-          const baseX = 1016 + rIdx * 20;
+          const baseX = 1020 + rIdx * (isMobileHero ? 32 : 22);
           for (let step = 0; step <= 18; step++) {
             const st = step / 18;
-            const py = 446 - st * 210;
-            const wave = Math.sin(st * 5.2 - tSec * 1.9 + rIdx * 1.7) * (7 + st * 22);
-            const px = baseX + wave + curMX * 28 * st;
+            const py = 444 - st * 265;
+            const wave = Math.sin(st * 5.6 - tSec * 2.1 + rIdx * 1.35) * (6 + st * 26)
+              + Math.cos(st * 3.1 + tSec * 1.1 + rIdx) * (3 + st * 9);
+            const px = baseX + wave + curMX * 38 * st;
             if (step === 0) steamCtx.moveTo(px, py);
             else steamCtx.lineTo(px, py);
           }
-          const ribGrad = steamCtx.createLinearGradient(0, 446, 0, 236);
-          ribGrad.addColorStop(0, 'rgba(255,252,246,0)');
-          ribGrad.addColorStop(0.25, `rgba(255,252,246,${(0.08 * steamBoost).toFixed(3)})`);
-          ribGrad.addColorStop(0.7, `rgba(255,250,242,${(0.04 * steamBoost).toFixed(3)})`);
+          const ribGrad = steamCtx.createLinearGradient(0, 444, 0, 179);
+          ribGrad.addColorStop(0, 'rgba(255,253,248,0)');
+          ribGrad.addColorStop(0.18, `rgba(255,253,248,${(0.16 * steamBoost).toFixed(3)})`);
+          ribGrad.addColorStop(0.58, `rgba(255,250,242,${(0.10 * steamBoost).toFixed(3)})`);
           ribGrad.addColorStop(1, 'rgba(255,250,242,0)');
           steamCtx.strokeStyle = ribGrad;
-          steamCtx.lineWidth = 10 + rIdx * 3;
+          steamCtx.lineWidth = 8 + (rIdx % 3) * 4;
           steamCtx.lineCap = 'round';
           steamCtx.stroke();
+        }
+
+        // 3. Fast hot surface micro-wisps lifting off the tea rim
+        const wispStep = isMobileHero ? 2 : 1;
+        for (let i = 0; i < steamMicroWisps.length; i += wispStep) {
+          const w = steamMicroWisps[i];
+          w.age += w.speed * 0.016 * wispStep;
+          if (w.age >= 1) {
+            w.age = 0;
+            w.x0 = 1020 + Math.random() * 110;
+            w.y0 = 436 + Math.random() * 12;
+          }
+          const a = w.age;
+          const fade = Math.sin(a * Math.PI);
+          const alpha = fade * 0.24 * steamBoost;
+          const x = w.x0 + Math.sin(a * 6 + tSec * 2.2 + w.phase) * (5 + a * 16) + curMX * 18 * a;
+          const y = w.y0 - a * 112;
+          const r = w.r * (0.7 + a * 1.2);
+          const g = steamCtx.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, `rgba(255,254,250,${alpha.toFixed(3)})`);
+          g.addColorStop(1, 'rgba(255,254,250,0)');
+          steamCtx.fillStyle = g;
+          steamCtx.beginPath();
+          steamCtx.arc(x, y, r, 0, Math.PI * 2);
+          steamCtx.fill();
         }
       }
 
@@ -2740,28 +2895,36 @@ beside the tea.</p>
         const infoCard = panel.querySelector('.product-info-card');
         const kicker = panel.querySelector('.product-kicker');
 
-        if (stage) {
+        if (stage && !isMobileView) {
           stage.style.transform = `rotateY(${(curMX * 11).toFixed(2)}deg) rotateX(${(-curMY * 8).toFixed(2)}deg)`;
         }
         if (wmWrap) {
           const wmOp = clamp((presence - 0.1) / 0.85, 0, 1);
           const wmScale = lerp(1.14, 1.0, presence);
           const wmY = flow > 0 ? flow * 30 : flow * 26;
-          const wmBlur = (1 - clamp(presence / 0.78, 0, 1)) * 9;
           wmWrap.style.opacity = wmOp.toFixed(3);
           wmWrap.style.transform = `translate3d(0, ${wmY.toFixed(1)}%, -150px) scale(${wmScale.toFixed(3)})`;
-          wmWrap.style.filter = wmBlur > 0.15 ? `blur(${wmBlur.toFixed(1)}px)` : 'none';
+          if (!isMobileView) {
+            const wmBlur = (1 - clamp(presence / 0.78, 0, 1)) * 9;
+            wmWrap.style.filter = wmBlur > 0.15 ? `blur(${wmBlur.toFixed(1)}px)` : 'none';
+          } else {
+            wmWrap.style.filter = 'none';
+          }
         }
         if (visual) {
           const px = flow > 0 ? flow * 22 : flow * 20;
           const py = flow > 0 ? flow * 26 : flow * 24;
           const pRot = flow * 3.4;
           const pScale = lerp(0.8, 1.0, presence);
-          const pBlur = (1 - clamp(presence / 0.72, 0, 1)) * 6;
           const pBright = lerp(0.94, 1.0, clamp(presence / 0.72, 0, 1));
           visual.style.opacity = packOp.toFixed(3);
           visual.style.transform = `translate3d(${px.toFixed(1)}%, ${py.toFixed(1)}%, ${(presence * 42).toFixed(1)}px) rotate(${pRot.toFixed(2)}deg) scale(${pScale.toFixed(3)})`;
-          visual.style.filter = pBlur > 0.1 ? `blur(${pBlur.toFixed(1)}px) brightness(${pBright.toFixed(3)})` : `brightness(${pBright.toFixed(3)})`;
+          if (!isMobileView) {
+            const pBlur = (1 - clamp(presence / 0.72, 0, 1)) * 6;
+            visual.style.filter = pBlur > 0.1 ? `blur(${pBlur.toFixed(1)}px) brightness(${pBright.toFixed(3)})` : `brightness(${pBright.toFixed(3)})`;
+          } else {
+            visual.style.filter = 'none';
+          }
         }
 
         // Radial orbital props explosion + scroll parallax

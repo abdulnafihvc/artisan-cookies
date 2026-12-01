@@ -1,0 +1,7 @@
+# Unused raw JPGs replaced by transparent labeled PNGs
+assets/product-vanilla.jpg
+assets/product-almond.jpg
+assets/product-mint.jpg
+assets/product-classic.jpg
+.DS_Store
+Thumbs.db

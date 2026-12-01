@@ -180,39 +180,67 @@ img{display:block;max-width:100%}
 .hero-bg-stage{
   position:absolute;inset:-4%;z-index:1;transform-style:preserve-3d;will-change:transform;overflow:hidden;
 }
+.hero-wall-bg{
+  position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(ellipse 75% 75% at 72% 32%,#EFE7DA 0%,#E1D5C3 56%,#CEC0AC 100%);
+}
 .hero-media-frame{
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-  transform-style:preserve-3d;will-change:width,height,left;
+  transform-style:preserve-3d;will-change:width,height,left;z-index:1;
 }
 .hero-bg-img{
-  position:absolute;inset:0;width:100%;height:100%;
-  filter:saturate(1.04) contrast(1.01);will-change:opacity;
+  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  filter:saturate(1.03) contrast(1.01);will-change:opacity,transform;
 }
-.hero-lid-img{
-  position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
-  transform-origin:52% 48%;will-change:transform,opacity,filter;
+#heroPlateBg{transform-origin:50% 80%}
+.hero-plate-shadow{
+  position:absolute;left:50%;top:81.8%;width:27%;height:4.4%;
+  transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;z-index:3;
+  background:radial-gradient(ellipse at center,rgba(48,30,18,.42) 0%,rgba(48,30,18,.18) 58%,transparent 78%);
+  filter:blur(7px);opacity:0;will-change:transform,opacity,left;
+}
+.hero-plate-crumbs{
+  position:absolute;inset:0;pointer-events:none;z-index:3;
+}
+.hero-pcrumb{
+  position:absolute;border-radius:42% 58% 48% 52%;
+  background:radial-gradient(circle at 35% 30%,#F2CA78,#C48032 72%,#7B4514);
+  box-shadow:0 2px 4px rgba(58,35,24,.32);
+  opacity:0;will-change:transform,opacity;
+}
+.hero-fall-biscuit{
+  position:absolute;left:50%;top:27%;width:33%;z-index:4;pointer-events:none;
+  transform:translate(-50%,-50%);will-change:left,top,width,transform;
+  filter:drop-shadow(0 24px 32px rgba(48,28,16,.24));
+}
+.hero-fall-biscuit img{width:100%;height:auto;display:block}
+.hero-ing-cascade{
+  position:absolute;inset:0;z-index:4;pointer-events:none;
+}
+.hero-cascade-item{
+  position:absolute;transform:translate(-50%,-50%);pointer-events:none;
+  will-change:transform,opacity;
+}
+.hero-cascade-item img{
+  width:100%;height:auto;display:block;
+  filter:drop-shadow(0 16px 22px rgba(58,35,24,.22));
 }
 #heroSteamCanvas{
   position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5;
-  mix-blend-mode:screen;
+  mix-blend-mode:screen;will-change:opacity;
 }
 .hero-gradient{
   position:absolute;inset:0;z-index:2;pointer-events:none;
   background:linear-gradient(
     to bottom,
-    rgba(251,245,236,.44) 0%,
-    rgba(251,245,236,.32) 16%,
-    rgba(251,245,236,.20) 32%,
-    rgba(251,245,236,.08) 44%,
-    transparent 56%
+    rgba(251,245,236,.42) 0%,
+    rgba(251,245,236,.28) 18%,
+    rgba(251,245,236,.16) 34%,
+    rgba(251,245,236,.06) 46%,
+    transparent 58%
   );
 }
 #hero-3d-canvas{position:absolute;inset:0;z-index:3;pointer-events:none;width:100%;height:100%}
-.hero-unbox-floaters{position:absolute;inset:0;z-index:4;pointer-events:none;transform-style:preserve-3d}
-.hero-unbox-cookie{
-  position:absolute;width:clamp(54px,6.2vw,84px);opacity:0;will-change:transform,opacity;
-  filter:drop-shadow(0 18px 28px rgba(62,35,22,.30));
-}
 .hero-foreground{
   position:relative;z-index:10;max-width:780px;width:100%;
   transform-style:preserve-3d;will-change:transform;
@@ -1001,13 +1029,9 @@ img{display:block;max-width:100%}
   .hero-headline-wrapper{height:110px}
   .hero-headline h1,.hero-headline p.hero-title{font-size:clamp(1.95rem,8.4vw,2.6rem)}
   .hero-eyebrow{font-size:.66rem;letter-spacing:.2em;margin-top:10px}
-  .hero-buttons{margin-top:18px;gap:10px}
+  .hero-buttons{margin-top:16px;gap:10px}
   .sweep-btn{padding:13px 22px;font-size:.66rem;letter-spacing:.13em}
-  .hero-scroll{padding:9px 16px;font-size:.6rem;letter-spacing:.16em}
-  .hero-unbox-cookie{width:48px}
-  #heroPopCookie0{left:22%!important;bottom:24%!important}
-  #heroPopCookie1{left:36%!important;bottom:27%!important}
-  #heroPopCookie2{left:50%!important;bottom:24%!important}
+  .hero-scroll{padding:8px 14px;font-size:.6rem;letter-spacing:.16em}
 
   /* Mobile Stats */
   .stats{padding:52px 18px}
@@ -1169,30 +1193,65 @@ img{display:block;max-width:100%}
   <a href="#contact" class="sweep-btn btn-red" style="margin-top:8px"><span>Get in Touch</span></a>
 </div>
 
-<!-- ===== HERO (320VH STICKY SCROLL-SCRUBBED UNBOXING EXPERIENCE) ===== -->
+<!-- ===== HERO (320VH SCROLL-SCRUBBED BISCUIT DROP ONTO PLATE + STEAMING TEA) ===== -->
 <section class="hero" id="top">
   <div class="hero-sticky">
     <div class="hero-bg-stage" id="heroBgStage">
+      <div class="hero-wall-bg" aria-hidden="true"></div>
       <div class="hero-media-frame" id="heroMediaFrame">
-        <!-- Clean 3-flavour open box revealed underneath as the lid lifts off -->
-        <img src="assets/hero-unbox-3.jpg" alt="Open luxury assortment beside steaming tea" class="hero-bg-img" id="heroUnbox3" style="opacity:1">
-        <!-- Closed scene dissolves just as lid begins physical 3D lift -->
-        <img src="assets/hero-scene.jpg" alt="Closed artisan gift box beside tea and golden cookies" class="hero-bg-img" id="heroClosed" style="opacity:1">
-        <!-- Physical 3D Lid cutout lifting off the tray frame-by-frame -->
-        <img src="assets/hero-lid.png" alt="" class="hero-lid-img" id="heroLid" style="opacity:1">
-        <!-- Coordinate-locked live fluid coffee/tea steam rising from the cup -->
+        <!-- Warm studio table with empty fluted white plate + gold-rimmed chai cup on back-left -->
+        <img src="assets/hero-plate-tea.jpg" alt="Fluted porcelain plate beside steaming chai teacup" class="hero-bg-img" id="heroPlateBg" style="opacity:0">
+
+        <!-- Dynamic plate contact shadow & scatter crumbs as biscuit lands -->
+        <div class="hero-plate-shadow" id="heroPlateShadow"></div>
+        <div class="hero-plate-crumbs" id="heroPlateCrumbs" aria-hidden="true">
+          <span class="hero-pcrumb" style="left:41%;top:79%;width:7px;height:7px" data-dx="-22" data-dy="10"></span>
+          <span class="hero-pcrumb" style="left:44%;top:82%;width:5px;height:5px" data-dx="-14" data-dy="14"></span>
+          <span class="hero-pcrumb" style="left:42.5%;top:80.5%;width:9px;height:8px" data-dx="-26" data-dy="16"></span>
+          <span class="hero-pcrumb" style="left:57%;top:79%;width:6px;height:6px" data-dx="20" data-dy="12"></span>
+          <span class="hero-pcrumb" style="left:59%;top:77%;width:4px;height:4px" data-dx="24" data-dy="8"></span>
+          <span class="hero-pcrumb" style="left:48%;top:83%;width:5px;height:5px" data-dx="-8" data-dy="18"></span>
+        </div>
+
+        <!-- Cascading Real Photographic Ingredients (depth parallax in Beats 0 & 1) -->
+        <div class="hero-ing-cascade" aria-hidden="true">
+          <div class="hero-cascade-item" data-ix="34" data-iy="63" data-rise="-34" data-drift="-5" data-rot="-16" data-blur="1.2" style="width:9.5%">
+            <img src="assets/ing-cardamom.png" alt="">
+          </div>
+          <div class="hero-cascade-item" data-ix="44" data-iy="56" data-rise="-44" data-drift="-6" data-rot="-18" data-blur="0" style="width:12%">
+            <img src="assets/ing-coconut.png" alt="">
+          </div>
+          <div class="hero-cascade-item" data-ix="56" data-iy="48" data-rise="-40" data-drift="-3" data-rot="22" data-blur="0.8" style="width:9%">
+            <img src="assets/ing-butter.png" alt="">
+          </div>
+          <div class="hero-cascade-item" data-ix="64" data-iy="66" data-rise="-48" data-drift="7" data-rot="14" data-blur="1.5" style="width:13%">
+            <img src="assets/ing-coconut.png" alt="">
+          </div>
+          <div class="hero-cascade-item" data-ix="67" data-iy="77" data-rise="-52" data-drift="6" data-rot="-24" data-blur="0.5" style="width:11%">
+            <img src="assets/ing-peanut.png" alt="">
+          </div>
+          <div class="hero-cascade-item" data-ix="36" data-iy="82" data-rise="-46" data-drift="-7" data-rot="18" data-blur="0.8" style="width:10.5%">
+            <img src="assets/ing-peanut.png" alt="">
+          </div>
+          <div class="hero-cascade-item" data-ix="48" data-iy="88" data-rise="-50" data-drift="2" data-rot="26" data-blur="0" style="width:10%">
+            <img src="assets/ing-butter.png" alt="">
+          </div>
+          <div class="hero-cascade-item" data-ix="42" data-iy="90" data-rise="-45" data-drift="-4" data-rot="-10" data-blur="1" style="width:8.5%">
+            <img src="assets/ing-cardamom.png" alt="">
+          </div>
+        </div>
+
+        <!-- Thick Golden Shortbread Biscuit falling from sky & settling onto fluted plate -->
+        <div class="hero-fall-biscuit" id="heroFallBiscuit">
+          <img src="assets/hero-biscuit.png" alt="Golden Artisan Cookie">
+        </div>
+
+        <!-- Coordinate-locked live fluid chai steam rising directly from teacup rim (356, 412) -->
         <canvas id="heroSteamCanvas" width="1376" height="768" aria-hidden="true"></canvas>
       </div>
     </div>
     <div class="hero-gradient"></div>
     <canvas id="hero-3d-canvas" aria-hidden="true"></canvas>
-
-    <!-- 3D Cookies rising out of the box once unboxed -->
-    <div class="hero-unbox-floaters" aria-hidden="true">
-      <img src="assets/cookie-golden.png" alt="" class="hero-unbox-cookie" id="heroPopCookie0" style="left:28%;bottom:24%">
-      <img src="assets/cookie-almond.png" alt="" class="hero-unbox-cookie" id="heroPopCookie1" style="left:39%;bottom:27%">
-      <img src="assets/cookie-cardamom.png" alt="" class="hero-unbox-cookie" id="heroPopCookie2" style="left:49%;bottom:25%">
-    </div>
 
     <div class="hero-foreground" id="heroForeground">
       <div class="hero-headline-wrapper">
@@ -1202,8 +1261,8 @@ one cookie.</h1>
           <p class="hero-eyebrow">Signature cookies crafted with care.</p>
         </div>
         <div class="hero-headline" data-hbeat="1" style="opacity:0">
-          <p class="hero-title">Vanilla, almond,
-cardamom, butter.</p>
+          <p class="hero-title">Butter, coconut, peanut,
+green cardamom.</p>
           <p class="hero-eyebrow">Signature cookies crafted with care.</p>
         </div>
         <div class="hero-headline" data-hbeat="2" style="opacity:0">
@@ -2261,24 +2320,24 @@ beside the tea.</p>
     const scale = Math.max(sw / 1376, sh / 768);
     heroMediaFrame.style.width = `${Math.ceil(1376 * scale)}px`;
     heroMediaFrame.style.height = `${Math.ceil(768 * scale)}px`;
-    heroMediaFrame.style.left = window.innerWidth <= 768 ? '43%' : '50%';
   }
   layoutHeroMedia();
   window.addEventListener('resize', layoutHeroMedia);
 
   const steamCanvas = document.getElementById('heroSteamCanvas');
   const steamCtx = steamCanvas ? steamCanvas.getContext('2d') : null;
-  const steamPuffs = Array.from({ length: 42 }, (_, i) => ({
-    age: i / 42,
-    speed: 0.14 + Math.random() * 0.10,
-    x0: 1005 + Math.random() * 78,
-    y0: 444 + Math.random() * 14,
-    drift: (Math.random() - 0.45) * 34,
-    freq: 2.2 + Math.random() * 2.4,
+  // Calibrated to exact teacup rim center (356, 412) in hero-plate-tea.jpg (1376x768)
+  const steamPuffs = Array.from({ length: 44 }, (_, i) => ({
+    age: i / 44,
+    speed: 0.13 + Math.random() * 0.10,
+    x0: 312 + Math.random() * 88,
+    y0: 406 + Math.random() * 14,
+    drift: (Math.random() - 0.48) * 32,
+    freq: 2.1 + Math.random() * 2.2,
     phase: Math.random() * Math.PI * 2,
     rStart: 12 + Math.random() * 10,
-    rEnd: 46 + Math.random() * 30,
-    peakAlpha: 0.11 + Math.random() * 0.11
+    rEnd: 46 + Math.random() * 28,
+    peakAlpha: 0.12 + Math.random() * 0.11
   }));
 
   const canvas = document.getElementById('hero-3d-canvas');
@@ -2340,15 +2399,41 @@ beside the tea.</p>
   const heroSection = document.getElementById('top');
   const heroBgStage = document.getElementById('heroBgStage');
   const heroFg = document.getElementById('heroForeground');
-  const heroClosed = document.getElementById('heroClosed');
-  const heroLid = document.getElementById('heroLid');
+  const heroPlateBg = document.getElementById('heroPlateBg');
+  const heroPlateShadow = document.getElementById('heroPlateShadow');
+  const heroPlateCrumbs = document.querySelectorAll('#heroPlateCrumbs .hero-pcrumb');
+  const heroFallBiscuit = document.getElementById('heroFallBiscuit');
+  const heroIngItems = document.querySelectorAll('.hero-cascade-item');
   const heroScrollHint = document.getElementById('heroScrollHint');
   const heroBeats = document.querySelectorAll('.hero-headline');
-  const heroPopCookies = [
-    document.getElementById('heroPopCookie0'),
-    document.getElementById('heroPopCookie1'),
-    document.getElementById('heroPopCookie2')
+  const heroDropKf = [
+    {p:0.00, top:27.0, w:33.0, r:-11, rx:6, sx:1, sy:1, sOp:0},
+    {p:0.35, top:57.5, w:32.0, r:-4,  rx:10, sx:1, sy:1, sOp:0},
+    {p:0.66, top:67.0, w:29.5, r:14,  rx:12, sx:.98, sy:1.02, sOp:.15},
+    {p:0.78, top:73.6, w:27.2, r:18,  rx:4,  sx:1.02, sy:.98, sOp:.65},
+    {p:0.87, top:76.0, w:26.5, r:-7,  rx:0,  sx:1.05, sy:.95, sOp:.92},
+    {p:0.95, top:76.2, w:26.2, r:1.5, rx:0,  sx:1.01, sy:.99, sOp:.98},
+    {p:1.00, top:76.2, w:26.2, r:0,   rx:0,  sx:1, sy:1, sOp:1}
   ];
+  function evalHeroDrop(p) {
+    if (p <= heroDropKf[0].p) return heroDropKf[0];
+    const last = heroDropKf[heroDropKf.length - 1];
+    if (p >= last.p) return last;
+    for (let i = 0; i < heroDropKf.length - 1; i++) {
+      const a = heroDropKf[i], b = heroDropKf[i + 1];
+      if (p >= a.p && p <= b.p) {
+        const t = (p - a.p) / Math.max(0.0001, b.p - a.p);
+        const ease = t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        return {
+          top: lerp(a.top, b.top, ease), w: lerp(a.w, b.w, ease),
+          r: lerp(a.r, b.r, ease), rx: lerp(a.rx, b.rx, ease),
+          sx: lerp(a.sx, b.sx, t), sy: lerp(a.sy, b.sy, t),
+          sOp: lerp(a.sOp, b.sOp, ease)
+        };
+      }
+    }
+    return last;
+  }
   const heroBeatRanges = [
     { start: 0, end: 0.34 },
     { start: 0.33, end: 0.67 },
@@ -2545,36 +2630,72 @@ beside the tea.</p>
       navLinks.forEach((l, idx) => l.classList.toggle('active', idx === activeNavIdx));
     }
 
-    // 4. Hero Frame-by-Frame Physical 3D Lid Unbox + Live Cup Steam + 3 Beats
+    // 4. Hero Frame-by-Frame Falling Biscuit -> Plate Landing + Live Chai Steam
     if (heroSection) {
       heroP = lerp(heroP, targetProgress(heroSection), 0.14);
+      const isPortrait = window.innerWidth < window.innerHeight;
 
-      // Phase A (0.02 -> 0.09): Smoothly hand off closed base to 3-flavour open-tray base while 3D lid holds cover
-      if (heroClosed) {
-        heroClosed.style.opacity = clamp(1 - (heroP - 0.015) / 0.075, 0, 1).toFixed(3);
+      // Mobile horizontal framing pan: keep biscuit centered early, then pan cleanly to show cup + plate side by side
+      if (heroMediaFrame) {
+        const mobShift = isPortrait ? lerp(50, 62, clamp((heroP - 0.42) / 0.30, 0, 1)) : 50;
+        heroMediaFrame.style.left = `${mobShift.toFixed(2)}%`;
       }
 
-      // Phase B (0.03 -> 0.44): Real photographic lid lifts UP, tilts in 3D, casts shadow & glides back-left!
-      if (heroLid) {
-        const liftT = clamp((heroP - 0.03) / 0.36, 0, 1);
-        const easedLift = 1 - Math.pow(1 - liftT, 2.2);
-        const lidX = -easedLift * 14.5; // glides left toward resting lid spot
-        const lidY = -Math.sin(easedLift * Math.PI * 0.72) * 18 - easedLift * 4; // lifts UP high then lowers
-        const lidRotZ = -Math.sin(easedLift * Math.PI * 0.85) * 9.5;
-        const lidRotX = Math.sin(easedLift * Math.PI) * 10;
-        const lidScale = 1 - easedLift * 0.08;
-        const lidOp = heroP < 0.34 ? 1 : clamp(1 - (heroP - 0.34) / 0.10, 0, 1);
-        const shadowSpread = Math.sin(easedLift * Math.PI) * 34;
-        heroLid.style.opacity = lidOp.toFixed(3);
-        heroLid.style.filter = `drop-shadow(${(-shadowSpread * 0.4).toFixed(1)}px ${(14 + shadowSpread).toFixed(1)}px ${(14 + shadowSpread * 0.8).toFixed(1)}px rgba(42,24,16,${(0.18 + Math.sin(easedLift * Math.PI) * 0.24).toFixed(2)}))`;
-        heroLid.style.transform = `translate3d(${lidX.toFixed(2)}%, ${lidY.toFixed(2)}%, ${(easedLift * 55).toFixed(1)}px) rotateX(${lidRotX.toFixed(2)}deg) rotateZ(${lidRotZ.toFixed(2)}deg) scale(${lidScale.toFixed(3)})`;
+      // Plate + steaming teacup backdrop glides up smoothly over sunlit studio wall between p=0.42..0.72
+      const sceneIn = clamp((heroP - 0.42) / 0.28, 0, 1);
+      const easedScene = 1 - Math.pow(1 - sceneIn, 2.2);
+      if (heroPlateBg) {
+        heroPlateBg.style.opacity = easedScene.toFixed(3);
+        heroPlateBg.style.transform = `translate3d(0, ${((1 - easedScene) * 14).toFixed(2)}%, 0) scale(${(1.06 - easedScene * 0.06).toFixed(3)})`;
       }
 
-      // Scroll-driven 3D camera push-in + subtle tilt + lerped mouse parallax
+      // Falling thick golden biscuit trajectory (frames 1..6)
+      const hd = evalHeroDrop(heroP);
+      const idleFloat = (1 - sceneIn) * Math.sin(now * 0.0016) * 1.1;
+      if (heroFallBiscuit) {
+        heroFallBiscuit.style.top = `${(hd.top + idleFloat).toFixed(2)}%`;
+        heroFallBiscuit.style.width = `${hd.w.toFixed(2)}%`;
+        heroFallBiscuit.style.transform = `translate(-50%,-50%) rotate(${hd.r.toFixed(2)}deg) rotateX(${hd.rx.toFixed(1)}deg) scaleX(${hd.sx.toFixed(3)}) scaleY(${hd.sy.toFixed(3)})`;
+        heroFallBiscuit.style.filter = `drop-shadow(0 ${lerp(28, 8, sceneIn).toFixed(0)}px ${lerp(36, 12, sceneIn).toFixed(0)}px rgba(48,28,16,${lerp(0.24, 0.14, sceneIn).toFixed(2)}))`;
+      }
+      if (heroPlateShadow) {
+        heroPlateShadow.style.opacity = hd.sOp.toFixed(3);
+        heroPlateShadow.style.transform = `translate(-50%,-50%) scaleX(${(0.75 + hd.sOp * 0.32).toFixed(2)})`;
+      }
+
+      // Scatter crumbs onto the fluted plate right on biscuit impact (p=0.80..0.94)
+      const crumbP = clamp((heroP - 0.80) / 0.12, 0, 1);
+      const easeCrumb = 1 - Math.pow(1 - crumbP, 2.4);
+      heroPlateCrumbs.forEach((c) => {
+        const dx = parseFloat(c.dataset.dx || '0') * easeCrumb;
+        const dy = parseFloat(c.dataset.dy || '0') * easeCrumb;
+        c.style.opacity = (crumbP > 0.02 ? clamp(crumbP * 2.2, 0, 0.95) : 0).toFixed(2);
+        c.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px) scale(${(0.4 + easeCrumb * 0.65).toFixed(2)})`;
+      });
+
+      // Cascading realistic bakery ingredients (cardamom, coconut, peanut, butter) over Beats 0 & 1
+      heroIngItems.forEach((el, idx) => {
+        const ix = parseFloat(el.dataset.ix || '50');
+        const iy = parseFloat(el.dataset.iy || '65');
+        const rise = parseFloat(el.dataset.rise || '-40');
+        const drift = parseFloat(el.dataset.drift || '0');
+        const rot = parseFloat(el.dataset.rot || '0');
+        const blur = parseFloat(el.dataset.blur || '0');
+        const ingPhase = clamp(heroP / 0.72, 0, 1);
+        const fadeOut = clamp((0.68 - heroP) / 0.14, 0, 1);
+        const bobY = Math.sin(now * 0.0014 + idx * 1.1) * 1.2;
+        el.style.left = `${(ix + drift * ingPhase).toFixed(2)}%`;
+        el.style.top = `${(iy + rise * ingPhase + bobY).toFixed(2)}%`;
+        el.style.opacity = fadeOut.toFixed(3);
+        el.style.transform = `translate(-50%,-50%) rotate(${(rot * (0.4 + ingPhase * 1.4)).toFixed(1)}deg) scale(${(0.95 + ingPhase * 0.22).toFixed(3)})`;
+        el.style.filter = blur > 0 ? `blur(${blur}px)` : 'none';
+      });
+
+      // Scroll-driven 3D camera push-in + subtle mouse parallax
       if (heroBgStage) {
-        const camScale = 1.03 + heroP * 0.09;
-        const camTiltX = -curMY * 3.2 + heroP * 2.2;
-        heroBgStage.style.transform = `translate3d(${(-curMX * 24).toFixed(2)}px, ${(-curMY * 16 - heroP * 18).toFixed(2)}px, 0) rotateY(${(curMX * 3.2).toFixed(2)}deg) rotateX(${camTiltX.toFixed(2)}deg) scale(${camScale.toFixed(3)})`;
+        const camScale = 1.02 + heroP * 0.06;
+        const camTiltX = -curMY * 2.6 + heroP * 1.6;
+        heroBgStage.style.transform = `translate3d(${(-curMX * 20).toFixed(2)}px, ${(-curMY * 14).toFixed(2)}px, 0) rotateY(${(curMX * 2.8).toFixed(2)}deg) rotateX(${camTiltX.toFixed(2)}deg) scale(${camScale.toFixed(3)})`;
       }
 
       // 3 Hero Beats matching pandurworld.com timing
@@ -2596,75 +2717,67 @@ beside the tea.</p>
         heroFg.style.transform = `translate3d(${(curMX * 12).toFixed(2)}px, ${(curMY * 8 + fgExitY).toFixed(2)}px, 30px) rotateY(${(curMX * 3.5).toFixed(2)}deg) rotateX(${(-curMY * 3.5).toFixed(2)}deg)`;
       }
 
-      // Scroll cue fades out immediately once scrolling begins
+      // Scroll cue fades out cleanly once scrolling begins
       if (heroScrollHint) {
         heroScrollHint.style.opacity = clamp(1 - heroP / 0.05, 0, 1).toFixed(3);
       }
 
-      // 3D Cookies gently rising out of the unboxed tray (only once unboxed!)
-      heroPopCookies.forEach((el, idx) => {
-        if (!el) return;
-        const rise = smoothBell(heroP, 0.56 + idx * 0.09, 0.34);
-        const floatY = Math.sin(now * 0.002 + idx * 1.9) * 8 - rise * 48;
-        const wobbleY = Math.sin(now * 0.0014 + idx) * 14;
-        const rotZ = (idx - 1) * 12 + Math.cos(now * 0.0012 + idx) * 8;
-        el.style.opacity = clamp(rise * 1.15, 0, 1).toFixed(3);
-        el.style.transform = `translate3d(${(curMX * (18 + idx * 6)).toFixed(1)}px, ${floatY.toFixed(1)}px, ${(40 + idx * 20).toFixed(0)}px) scale(${(0.65 + rise * 0.4).toFixed(3)}) rotateY(${wobbleY.toFixed(1)}deg) rotateZ(${rotZ.toFixed(1)}deg)`;
-      });
-
-      // Volumetric Fluid Coffee/Tea Steam rising directly from cup mouth (1042, 448 in 1376x768)
+      // Volumetric Fluid Chai Steam rising directly from teacup rim (356, 412 in 1376x768)
       if (steamCanvas && steamCtx && smoothScrollY < heroSection.offsetHeight) {
-        steamCtx.clearRect(0, 0, 1376, 768);
-        const steamBoost = 0.85 + heroP * 0.55;
-        const tSec = now * 0.001;
+        steamCanvas.style.opacity = easedScene.toFixed(3);
+        if (easedScene > 0.02) {
+          steamCtx.clearRect(0, 0, 1376, 768);
+          const steamBoost = 0.8 + easedScene * 0.55;
+          const tSec = now * 0.001;
 
-        // 1. Soft curling smoke puffs
-        steamPuffs.forEach(p => {
-          p.age += p.speed * 0.016;
-          if (p.age >= 1) {
-            p.age = 0;
-            p.x0 = 1005 + Math.random() * 78;
-            p.y0 = 442 + Math.random() * 14;
+          // 1. Soft curling smoke puffs
+          steamPuffs.forEach(p => {
+            p.age += p.speed * 0.016;
+            if (p.age >= 1) {
+              p.age = 0;
+              p.x0 = 312 + Math.random() * 88;
+              p.y0 = 406 + Math.random() * 14;
+            }
+            const a = p.age;
+            const fade = Math.sin(a * Math.PI);
+            const alpha = fade * fade * p.peakAlpha * steamBoost;
+            const curl = Math.sin(a * p.freq * Math.PI + tSec * 1.3 + p.phase) * (10 + a * 34);
+            const x = p.x0 + p.drift * a + curl + curMX * 32 * a;
+            const y = p.y0 - a * 260;
+            const r = lerp(p.rStart, p.rEnd, a);
+
+            const grad = steamCtx.createRadialGradient(x, y, 0, x, y, r);
+            grad.addColorStop(0, `rgba(255, 252, 246, ${alpha.toFixed(3)})`);
+            grad.addColorStop(0.55, `rgba(255, 248, 238, ${(alpha * 0.42).toFixed(3)})`);
+            grad.addColorStop(1, 'rgba(255, 248, 238, 0)');
+            steamCtx.fillStyle = grad;
+            steamCtx.beginPath();
+            steamCtx.ellipse(x, y, r * 0.82, r * 1.18, Math.sin(a * 4 + p.phase) * 0.25, 0, Math.PI * 2);
+            steamCtx.fill();
+          });
+
+          // 2. Delicate rising vapor ribbons
+          for (let rIdx = 0; rIdx < 4; rIdx++) {
+            steamCtx.beginPath();
+            const baseX = 324 + rIdx * 21;
+            for (let step = 0; step <= 18; step++) {
+              const st = step / 18;
+              const py = 408 - st * 210;
+              const wave = Math.sin(st * 5.2 - tSec * 1.9 + rIdx * 1.7) * (7 + st * 22);
+              const px = baseX + wave + curMX * 26 * st;
+              if (step === 0) steamCtx.moveTo(px, py);
+              else steamCtx.lineTo(px, py);
+            }
+            const ribGrad = steamCtx.createLinearGradient(0, 408, 0, 198);
+            ribGrad.addColorStop(0, 'rgba(255,252,246,0)');
+            ribGrad.addColorStop(0.25, `rgba(255,252,246,${(0.08 * steamBoost).toFixed(3)})`);
+            ribGrad.addColorStop(0.7, `rgba(255,250,242,${(0.04 * steamBoost).toFixed(3)})`);
+            ribGrad.addColorStop(1, 'rgba(255,250,242,0)');
+            steamCtx.strokeStyle = ribGrad;
+            steamCtx.lineWidth = 10 + rIdx * 3;
+            steamCtx.lineCap = 'round';
+            steamCtx.stroke();
           }
-          const a = p.age;
-          const fade = Math.sin(a * Math.PI);
-          const alpha = fade * fade * p.peakAlpha * steamBoost;
-          const curl = Math.sin(a * p.freq * Math.PI + tSec * 1.3 + p.phase) * (10 + a * 34);
-          const x = p.x0 + p.drift * a + curl + curMX * 38 * a;
-          const y = p.y0 - a * 265;
-          const r = lerp(p.rStart, p.rEnd, a);
-
-          const grad = steamCtx.createRadialGradient(x, y, 0, x, y, r);
-          grad.addColorStop(0, `rgba(255, 252, 246, ${alpha.toFixed(3)})`);
-          grad.addColorStop(0.55, `rgba(255, 248, 238, ${(alpha * 0.42).toFixed(3)})`);
-          grad.addColorStop(1, 'rgba(255, 248, 238, 0)');
-          steamCtx.fillStyle = grad;
-          steamCtx.beginPath();
-          steamCtx.ellipse(x, y, r * 0.82, r * 1.18, Math.sin(a * 4 + p.phase) * 0.25, 0, Math.PI * 2);
-          steamCtx.fill();
-        });
-
-        // 2. Delicate rising vapor ribbons for crisp fluid smoke texture
-        for (let rIdx = 0; rIdx < 4; rIdx++) {
-          steamCtx.beginPath();
-          const baseX = 1016 + rIdx * 20;
-          for (let step = 0; step <= 18; step++) {
-            const st = step / 18;
-            const py = 446 - st * 210;
-            const wave = Math.sin(st * 5.2 - tSec * 1.9 + rIdx * 1.7) * (7 + st * 22);
-            const px = baseX + wave + curMX * 28 * st;
-            if (step === 0) steamCtx.moveTo(px, py);
-            else steamCtx.lineTo(px, py);
-          }
-          const ribGrad = steamCtx.createLinearGradient(0, 446, 0, 236);
-          ribGrad.addColorStop(0, 'rgba(255,252,246,0)');
-          ribGrad.addColorStop(0.25, `rgba(255,252,246,${(0.08 * steamBoost).toFixed(3)})`);
-          ribGrad.addColorStop(0.7, `rgba(255,250,242,${(0.04 * steamBoost).toFixed(3)})`);
-          ribGrad.addColorStop(1, 'rgba(255,250,242,0)');
-          steamCtx.strokeStyle = ribGrad;
-          steamCtx.lineWidth = 10 + rIdx * 3;
-          steamCtx.lineCap = 'round';
-          steamCtx.stroke();
         }
       }
 
